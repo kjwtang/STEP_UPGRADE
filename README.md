@@ -1,5 +1,12 @@
 # STEP_UPGRADE
 
+STEP_UPGRADE is an upgrade of the original
+[STEP (Storm Tracking and Evaluation Protocol)](https://github.com/RDCEP/STEP),
+based on the rainstorm methodology of
+[Chang et al. (2016)](https://journals.ametsoc.org/view/journals/clim/29/23/jcli-d-15-0844.1.xml).
+Its main goal is to make storm identification and tracking computationally
+practical on large, high-resolution precipitation datasets.
+
 STEP_UPGRADE turns gridded rainfall into a time-continuous catalog of rain objects:
 identify each hourly object, track its movement and relationships, and retain
 continuations, splits, merges, and short gaps across files, chunks, and months.
@@ -7,6 +14,8 @@ continuations, splits, merges, and short gaps across files, chunks, and months.
 Group beta: **v0.4.0b3**. The recommended workflow uses hourly 4-km data and the
 [1-mm/h reference preset](https://github.com/kjwtang/STEP_UPGRADE/blob/v0.4.0b3/configs/rainfall_lineage_4km_1h_reference_v1.json).
 This README describes that beta. The program operates on rainfall, not cloud imagery.
+For the original research and software on which this project builds, see
+[Acknowledgements and original STEP](#7-acknowledgements-and-original-step).
 
 ## 1. Input: cumulative RAINNC directly
 
@@ -468,3 +477,46 @@ Usage, input requirements, output formats, and notes are grouped in
 
 The recommendation remains the 1-mm/h preset. Lower-threshold envelopes are
 optional measurement layers and are not enabled as matching inputs by that preset.
+
+## 7. Acknowledgements and original STEP
+
+STEP_UPGRADE builds on **STEP (Storm Tracking and Evaluation Protocol)**.
+We gratefully acknowledge the original research authors, the Center for Robust
+Decision-making on Climate and Energy Policy (RDCEP), and the upstream software
+developers, maintainers, and contributors.
+
+### Scientific foundation
+
+Chang, W., M. L. Stein, J. Wang, V. R. Kotamarthi, and E. J. Moyer (2016):
+[Changes in Spatiotemporal Precipitation Patterns in Changing Climate Conditions](https://journals.ametsoc.org/view/journals/clim/29/23/jcli-d-15-0844.1.xml).
+*Journal of Climate*, **29** (23), 8355-8376.
+DOI: [10.1175/JCLI-D-15-0844.1](https://doi.org/10.1175/JCLI-D-15-0844.1).
+
+This paper provides the scientific foundation for identifying and tracking
+individual rainstorms and examining their intensity, spatial extent, duration,
+occurrence, and movement. Its event-based framework supports comparisons of
+precipitation structure between observations and simulations and between
+different climate conditions.
+
+### Original software
+
+[RDCEP/STEP](https://github.com/RDCEP/STEP) is the original Python implementation
+of the storm identification, tracking, and characterization framework. It
+processes precipitation fields over space and time to identify rain objects,
+associate them across time steps, and evaluate storm properties. We acknowledge
+**Alex Rittler** as the original developer, **Benjamin Kleeman** for project
+maintenance and development, and all other upstream contributors, as credited
+in that repository.
+
+### Relationship to STEP_UPGRADE
+
+This repository extends that foundation for larger, higher-resolution rainfall
+datasets through scalable identification, explicit split/merge/gap-aware lineage
+graphs, and chunked, resumable execution across multiple files. These extensions
+modify implementation and tracking behavior; STEP_UPGRADE is not an unchanged
+reproduction of the original algorithm. The original methodological contribution
+and software credit remain with their respective authors and contributors.
+
+For research using STEP_UPGRADE, please cite Chang et al. (2016), acknowledge
+the upstream RDCEP/STEP software and this repository, and record the STEP_UPGRADE
+version or commit and configuration used.
